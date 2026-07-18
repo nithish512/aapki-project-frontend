@@ -1,36 +1,74 @@
-<script>
-    const API_BASE = "https://aapki-project-backend.onrender.com"; // your backend URL
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload - Aapki Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark">
+    <header class="topbar">
+        <div class="logo-area">
+            <div class="logo-icon">▶</div>
+            <span class="logo-text">Aapki Project</span>
+        </div>
+        <div class="search-area"></div>
+        <div class="user-area">
+            <a href="index.html" class="btn small">Home</a>
+            <a href="login.html" class="btn small">Login</a>
+        </div>
+    </header>
 
-    document.getElementById("uploadForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
+    <main class="content">
+        <h1 class="page-title">Upload Video</h1>
 
-        const formData = new FormData();
-        formData.append("title", document.getElementById("title").value);
-        formData.append("video", document.getElementById("videoFile").files[0]);
+        <form id="uploadForm">
+            <input type="text" id="title" placeholder="Video Title" required>
+            <input type="file" id="videoFile" accept="video/*" required>
+            <button type="submit">Upload Video</button>
+        </form>
 
-        const statusDiv = document.getElementById("status");
-        statusDiv.textContent = "Uploading...";
-        statusDiv.style.color = "blue";
+        <div id="status"></div>
+    </main>
 
-        try {
-            const response = await fetch(`${API_BASE}/api/videos/upload`, {
-                method: "POST",
-                body: formData
+    <!-- Put script at the END so elements exist when JS runs -->
+    <script>
+        const API_BASE = "https://aapki-project-backend.onrender.com"; // your backend URL
+
+        const uploadForm = document.getElementById("uploadForm");
+        if (uploadForm) {
+            uploadForm.addEventListener("submit", async (e) => {
+                e.preventDefault();
+
+                const formData = new FormData();
+                formData.append("title", document.getElementById("title").value);
+                formData.append("video", document.getElementById("videoFile").files[0]);
+
+                const statusDiv = document.getElementById("status");
+                statusDiv.textContent = "Uploading...";
+                statusDiv.style.color = "lightblue";
+
+                try {
+                    const response = await fetch(`${API_BASE}/api/videos/upload`, {
+                        method: "POST",
+                        body: formData
+                    });
+
+                    const data = await response.json();
+                    statusDiv.textContent = "Upload successful!";
+                    statusDiv.style.color = "lightgreen";
+                    
+                    document.getElementById("title").value = "";
+                    document.getElementById("videoFile").value = "";
+                    
+                    setTimeout(() => {
+                        window.location.href = "index.html";
+                    }, 2000);
+                } catch (error) {
+                    console.error("Error uploading:", error);
+                    statusDiv.textContent = "Upload failed!";
+                    statusDiv.style.color = "red";
+                }
             });
-
-            const data = await response.json();
-            statusDiv.textContent = "Upload successful!";
-            statusDiv.style.color = "green";
-            
-            document.getElementById("title").value = "";
-            document.getElementById("videoFile").value = "";
-            
-            setTimeout(() => {
-                window.location.href = "index.html";
-            }, 2000);
-        } catch (error) {
-            statusDiv.textContent = "Upload failed!";
-            statusDiv.style.color = "red";
         }
-    });
-</script>
+    </script>
+</body>
+</html>

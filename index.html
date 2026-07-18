@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Aapki Project - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark">
+    <header class="topbar">
+        <div class="logo-area">
+            <div class="logo-icon">P</div>
+            <span class="logo-text">Aapki Project</span>
+        </div>
+        <div class="search-area">
+            <input type="text" placeholder="Search" id="searchInput">
+            <button id="searchBtn">Search</button>
+        </div>
+        <div class="user-area">
+            <a href="login.html" class="btn small">Login</a>
+            <a href="upload.html" class="btn small primary">Upload</a>
+        </div>
+    </header>
+
+    <nav class="sidebar">
+        <a href="index.html" class="active">Home</a>
+        <a href="upload.html">Upload</a>
+        <a href="login.html">Login</a>
+    </nav>
+
+    <main class="content">
+        <h1 class="page-title">Recommended Videos</h1>
+        <!-- IMPORTANT: id="videoGrid" must exist for script.js -->
+        <div id="videoGrid" class="video-grid"></div>
+    </main>
+
+    <!-- IMPORTANT: script at bottom -->
+    <script src="script.js"></script>
+</body>
+</html>

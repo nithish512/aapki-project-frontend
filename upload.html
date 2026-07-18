@@ -1,0 +1,36 @@
+<script>
+    const API_BASE = "https://aapki-project-backend.onrender.com"; // your backend URL
+
+    document.getElementById("uploadForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const formData = new FormData();
+        formData.append("title", document.getElementById("title").value);
+        formData.append("video", document.getElementById("videoFile").files[0]);
+
+        const statusDiv = document.getElementById("status");
+        statusDiv.textContent = "Uploading...";
+        statusDiv.style.color = "blue";
+
+        try {
+            const response = await fetch(`${API_BASE}/api/videos/upload`, {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+            statusDiv.textContent = "Upload successful!";
+            statusDiv.style.color = "green";
+            
+            document.getElementById("title").value = "";
+            document.getElementById("videoFile").value = "";
+            
+            setTimeout(() => {
+                window.location.href = "index.html";
+            }, 2000);
+        } catch (error) {
+            statusDiv.textContent = "Upload failed!";
+            statusDiv.style.color = "red";
+        }
+    });
+</script>
